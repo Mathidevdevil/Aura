@@ -6,7 +6,7 @@ import { initDatabase } from './db';
 import { authRouter } from './routes';
 
 const app = express();
-const PORT = process.env.PORT || 8080;
+const PORT = process.env.PORT || 8081;
 
 // Trust reverse proxies (Render, Vercel, Cloudflare)
 app.set('trust proxy', 1);
