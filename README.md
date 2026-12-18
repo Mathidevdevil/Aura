@@ -33,7 +33,7 @@ Aura features a production-grade, zero-trust authentication architecture followi
                  │    POST /api/v1/auth/refresh (Cookie attached)   │
                  ├─────────────────────────────────────────────────>│  Check Token Hash
                  │                                                  │  If Reused -> REVOKE FAMILY!
-                 │ 5. Rotated Cookie + New Access Token             │  Else Rotate & Issue New Token
+                 │ 5. Rotated Cookie + New Access Token             │  Else Rotate & Issue New Tokens
                  │<─────────────────────────────────────────────────┤
 ```
 
@@ -84,7 +84,7 @@ Aura features a production-grade, zero-trust authentication architecture followi
 * **Cross-Tab Synchronization**:
   * Logout events broadcast across all active browser tabs using `BroadcastChannel` to prevent stale sessions.
 
----
+------------------------------------------------------------------------------------------------------------------------
 
 ## 4. How to Run Locally
 
