@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { 
   request, 
+  refreshSession,
   setAccessToken, 
   setOnUnauthorized, 
   ApiError 
@@ -65,8 +66,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             setUser(null);
             setStatus('anonymous');
           } else if (event.data?.type === 'LOGIN') {
-            // Re-fetch profile on login from another tab
-            request<{ user: AuthUser }>('/auth/me')
+            // Re-fetch profile on login from another tab via deduplicated refresh
+            refreshSession<{ accessToken: string; user: AuthUser }>()
               .then(res => {
                 setUser(res.user);
                 setStatus('authenticated');
@@ -124,9 +125,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     async function initAuth() {
       try {
-        const refreshData = await request<{ accessToken: string; user: AuthUser }>('/auth/refresh', {
-          method: 'POST',
-        });
+        const refreshData = await refreshSession<{ accessToken: string; user: AuthUser }>();
 
         if (isMounted) {
           setAccessToken(refreshData.accessToken);
