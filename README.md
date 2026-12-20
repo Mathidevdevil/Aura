@@ -62,7 +62,7 @@ Aura features a production-grade, zero-trust authentication architecture followi
 | **Refresh Token (Normal)** | HTTP-Only Cookie | **24 hours** (session) | Hashed SHA-256 in DB, rotated on use |
 | **Refresh Token (Remember Me)** | HTTP-Only Cookie | **30 days** | Hashed SHA-256 in DB, rotated on use |
 | **Email Verification Token** | Database (`email_tokens`) | **24 hours** | 32-byte cryptographically random hex, single-use |
-| **Password Reset Token** | Database (`email_tokens`) | **30 minutes** | 32-byte cryptographically random hex, revokes all sessions on use |
+| **Password Reset Token** | Database (`email_tokens`) | **30 minutes** | 32-byte cryptographically random hex, revokes all sessions on use  |
 
 ---
 
@@ -112,4 +112,4 @@ npx vitest run test/auth.test.ts
 ```bash
 npm run build
 ```
-daily task tracker and update 
+daily task tracker and update and tracking 
